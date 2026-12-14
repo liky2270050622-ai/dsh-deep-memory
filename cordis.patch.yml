@@ -1,0 +1,26 @@
+# dsh-deep-memory 的默认配置。安装后可在 DSH 设置面板里修改，
+# 或在 profile 的 cordis.patch.yml 里用同样的 id 覆盖（注意：整段 config 会被整体替换）。
+- insert:
+    - id: deep-memory
+      name: dsh-deep-memory
+      config:
+        dataDir: ""              # 留空 = $DSH_HOME/deep-memory
+        injectCore: true         # 会话开头带上画像/偏好/置顶
+        coreBudgetChars: 1500
+        recall: true             # 每条新消息自动检索相关记忆
+        recallLimit: 6
+        recallBudgetChars: 1800
+        maxEntries: 5000
+        dupThreshold: 0.72
+        extraction:              # 自动整理（默认关闭，开启前先设置环境变量 DEEPSEEK_API_KEY）
+          enabled: false
+          baseURL: https://api.deepseek.com
+          model: deepseek-chat
+          apiKeyEnv: DEEPSEEK_API_KEY
+          debounceMs: 30000
+          lookback: 20
+        embedding:               # 语义检索（默认关闭，例如本机 Ollama: ollama pull bge-m3）
+          enabled: false
+          baseURL: http://127.0.0.1:11434/v1
+          model: bge-m3
+          apiKeyEnv: ""

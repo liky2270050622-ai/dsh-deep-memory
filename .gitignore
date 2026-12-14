@@ -1,0 +1,7 @@
+node_modules/
+*.tgz
+.DS_Store
+# 本地测试产生的记忆数据，不要提交
+memories.jsonl*
+stats.json
+embeddings.jsonl

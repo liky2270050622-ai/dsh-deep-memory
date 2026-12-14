@@ -1,0 +1,47 @@
+{
+  "name": "dsh-deep-memory",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness 长期记忆插件：七类记忆、中英混合 BM25 + 可选语义检索、自动去重合并、自动整理、敏感信息过滤，数据是一个可带走的 JSONL 文件。",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./core": "./src/core/engine.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "deep-memory": "bin/cli.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "memory",
+    "大肥鱼"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.1.0-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.3.0-0 <0.4.0 || >=0.4.0-0 <0.5.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.18.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.1 <5",
+    "@deepseek-ai/dsh-tools": ">=0.1.0-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.3.0-0 <0.4.0 || >=0.4.0-0 <0.5.0"
+  }
+}
