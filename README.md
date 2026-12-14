@@ -44,15 +44,22 @@
 
 需要 Node.js 20 或更高版本，以及已经装好的 DeepSeek Harness。已用 DSH 0.3.0-rc.1 的官方包校验过工具定义和配置格式。
 
-**方法一：命令行安装（推荐）**
+**方法一：从 GitHub 一行安装（推荐）**
 
 ```powershell
+dsh plugin --profile web add github:liky2270050622-ai/dsh-deep-memory
+```
+
+`web` 是 `dsh web` 使用的 profile。如果你平时用别的 profile，把它换掉。本插件不需要构建，可以直接安装。装完后彻底退出 DSH（包括托盘图标）再重新打开。
+
+**方法二：从本地文件夹安装**
+
+```powershell
+git clone https://github.com/liky2270050622-ai/dsh-deep-memory.git
 dsh plugin --profile web add ./dsh-deep-memory
 ```
 
-`web` 是 `dsh web` 使用的 profile。如果你平时用别的 profile，把它换掉。装完后彻底退出 DSH（包括托盘图标）再重新打开。
-
-**方法二：在 DSH 界面里安装**
+**方法三：在 DSH 界面里安装**
 
 ```powershell
 cd dsh-deep-memory; npm pack
